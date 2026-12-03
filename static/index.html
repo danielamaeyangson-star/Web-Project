@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BarangayConnect – Online Appointment & Service Requests</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;1,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="auth-gate" id="authGate">
+  <div class="gate-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#4da3ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+    <h3>Barangay Connect</h3>
+
+
+    <div id="gateLogin">
+      <h2 id="gateLoginTitle">Welcome!</h2>
+      <p class="sub">Login to access your barangay services</p>
+      <div class="gate-card">
+        <form class="form" data-type="Login">
+          <label>Email Address<input type="email" name="email" required placeholder="Enter your email" /></label>
+          <label>Password<input type="password" name="password" required minlength="6" placeholder="Enter your password" /></label>
+          <button class="btn btn-primary btn-lg submit" type="submit"><span class="label">LOGIN</span><span class="spinner"></span></button>
+        </form>
+        <p class="gate-switch">Don't have an account? <button type="button" id="showRegister">Register</button></p>
+      </div>
+    </div>
+
+
+    <div id="gateRegister" style="display:none">
+      <h2>Create an Account</h2>
+      <p class="sub">Register to use our barangay services</p>
+      <div class="gate-card">
+        <form class="form" data-type="Register">
+          <label>Full Name<input name="name" required placeholder="Juan Dela Cruz" /></label>
+          <label>Email Address<input type="email" name="email" required placeholder="Enter your email" /></label>
+          <label>Address / Purok<input name="address" required placeholder="Purok 3, San Isidro" /></label>
+          <div class="row">
+            <label>Password<input type="password" name="password" required minlength="6" /></label>
+              <label>Confirm<input type="password" name="confirm" required minlength="6" /></label>
+          </div>
+          <button class="btn btn-primary btn-lg submit" type="submit"><span class="label">REGISTER</span><span class="spinner"></span></button>
+        </form>
+        <p class="gate-switch">Already have an account? <button type="button" id="showLogin">Login</button></p>
+      </div>
+    </div>
+  </div>
+</div>
+<aside class="sidebar" id="sidebar">
+
+
+  <div class="sidebar-head">
+    <div class="logo-badge">
+      <img src="/images/logo.png" alt="BarangayConnect Logo"/>
+    </div>
+    <div>
+      <strong>Barangay<span>Connect</span></strong>
+      <small>Resident Dashboard</small>
+    </div>
+  </div>
+
+
+  <nav class="side-nav">
+    <a href="#home" data-page="home" class="active">🏠 <span>Home</span></a>
+    <a href="#appointment" data-page="appointment" class="resident-only">📅 <span>Book an Appointment</span></a>
+    <a href="#service" data-page="service" class="resident-only">📄 <span>Request a Service</span></a>
+    <a href="#records" data-page="records" class="resident-only">📋 <span>My Records</span></a>
+    <a href="#staff" data-page="staff" class="staff-only">🛠️ <span>Staff Dashboard</span></a>
+    <a href="#about" data-page="about">ℹ️ <span>About Us</span></a>
+    <a href="#profile" data-page="profile">👤 <span>Profile</span></a>
+  </nav>
+
+
+  <div class="side-foot">
+  <a href="#login" data-page="login" class="btn btn-outline btn-sm guest-only">Login</a>
+  <a href="#register" data-page="register" class="btn btn-primary btn-sm guest-only">Register</a>
+  <button type="button" class="btn btn-outline btn-sm user-only" id="logoutBtnSide">Logout</button>
+</div>
+
+
+</aside>
+
+
+<div class="overlay" id="overlay"></div>
+
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" 
+    aria-label="Open menu">☰</button>
+  <a href="#home" data-page="home" class="brand">
+    <div class="logo-badge">
+      <img src="/images/logo.png" alt="BarangayConnect Logo"/>
+    </div>
+    <div><strong>Barangay<span>Connect</span></strong><small>Serve • Connect • Progress</small></div>
+  </a>
+  <nav class="top-nav">
+    <a href="#home" data-page="home" class="active">Home</a>
+    <a href="#appointment" data-page="appointment" class="resident-only">Appointments</a>
+    <a href="#service" data-page="service" class="resident-only">Service Requests</a>
+    <a href="#records" data-page="records" class="resident-only">My Records</a>
+    <a href="#staff" data-page="staff" class="staff-only">Staff Dashboard</a>
+    <a href="#about" data-page="about">About</a>
+  </nav>
+  <div class="top-actions">
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="Search requests & records…" aria-label="Search" />
+    </div>
+    <div class="notif-wrap">
+      <button class="icon-btn" id="bellBtn" aria-label="Notifications">🔔<span class="badge" id="notifBadge">3</span></button>
+      <div class="dropdown" id="notifPanel">
+        <h4>Notifications</h4>
+        <ul id="notifList"></ul>
+        <button class="link-btn" id="markRead">Mark all as read</button>
+      </div>
+    </div>
+    <a href="#profile" data-page="profile" class="avatar" aria-label="Profile">JD</a>
+    <a href="#login" data-page="login" class="btn btn-outline btn-sm hide-sm guest-only">Login</a>
+    <a href="#register" data-page="register" class="btn btn-primary btn-sm hide-sm guest-only">Register</a>
+    <button type="button" class="btn btn-outline btn-sm hide-sm user-only" id="logoutBtn">Logout</button>
+  </div>
+
+
+</header>
+
+
+<main id="main">
+ 
+  <section class="page active" id="page-home">
+    <div class="hero" style="background-image:linear-gradient(100deg,rgba(9,35,82,.95) 30%,rgba(9,35,82,.2) 75%),url('images/Hall.png')">
+      <div class="hero-inner">
+        <h1> Barangay Online<br>Appointment and<br><em>Service Request System</em></h1>
+        <p>“A faster, easier, and more convenient way to access barangay services.”</p>
+        <div class="hero-cta">
+          <a href="#appointment" data-page="appointment" class="btn btn-primary btn-lg">📅 Book an Appointment →</a>
+          <a href="#service" data-page="service" class="btn btn-ghost btn-lg">📄 Request a Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <div class="section-title"><h2>Our Services</h2><p>Get the services you need, anytime, anywhere.</p></div>
+      <div class="cards">
+        <a href="#appointment" data-page="appointment" class="card c-blue"><div class="ic">📅</div><div><h3>Online Appointment</h3><p>Schedule an appointment with the barangay office.</p></div><span class="arrow">→</span></a>
+        <a href="#service" data-page="service" class="card c-violet"><div class="ic">📄</div><div><h3>Service Request</h3><p>Request barangay clearance and other services.</p></div><span class="arrow">→</span></a>
+        <a href="#records" data-page="records" class="card c-green"><div class="ic">📋</div><div><h3>My Records</h3><p>Track the status of your requests and appointments.</p></div><span class="arrow">→</span></a>
+        <a href="#about" data-page="about" class="card c-orange"><div class="ic">ℹ️</div><div><h3>About Us</h3><p>Learn more about our barangay.</p></div><span class="arrow">→</span></a>
+      </div>
+      <div class="why">
+        <div>
+          <h2>Why Use Barangay<span>Connect</span>?</h2>
+          <div class="why-grid">
+            <div><b>⚡</b><h4>Fast & Easy</h4><p>Quickly access our services.</p></div>
+            <div><b>⏰</b><h4>Convenient</h4><p>No more long lines.</p></div>
+            <div><b>🛡️</b><h4>Secure</h4><p>Your information is safe with us.</p></div>
+            <div><b>🤝</b><h4>Better Service</h4><p>A more responsive barangay government.</p></div>
+          </div>
+        </div>
+        <div class="quote" style="background-image:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)),url('images/community.png')"><span>“Together for a Stronger Community”</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="page-appointment">
+    <div class="container narrow">
+      <div class="panel">
+        <h2>📅 Book an Appointment</h2>
+        <p class="muted">Choose a schedule to visit the barangay hall.</p>
+        <form class="form" data-type="Appointment">
+          <label>Full name<input name="name" required placeholder="Juan Dela Cruz" /></label>
+          <label>Purpose<select name="item" required><option value="">Select purpose</option><option>Meeting with Kapitan</option><option>Lupon / Mediation</option><option>Document Pickup</option><option>Health Center Consultation</option></select></label>
+          <div class="row"><label>Date<input type="date" name="date" required /></label><label>Time<input type="time" name="time" required /></label></div>
+          <label>Notes<textarea name="notes" rows="3" placeholder="Optional details"></textarea></label>
+          <button class="btn btn-primary btn-lg submit" type="submit"><span class="label">Confirm Appointment</span><span class="spinner"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="page-service">
+    <div class="container narrow">
+      <div class="panel">
+        <h2>📄 Request a Service</h2>
+        <p class="muted">Request documents online and pick them up when ready.</p>
+        <form class="form" data-type="Service">
+          <label>Full name<input name="name" required placeholder="Juan Dela Cruz" /></label>
+          <label>Document / Service<select name="item" required><option value="">Select service</option><option>Barangay Clearance</option><option>Certificate of Residency</option><option>Certificate of Indigency</option><option>Business Permit</option><option>Barangay ID</option></select></label>
+          <div class="row"><label>Preferred pickup<input type="date" name="date" required /></label><label>Contact no.<input name="contact" required pattern="[0-9+ ]{7,}" placeholder="09xx xxx xxxx" /></label></div>
+          <label>Purpose<textarea name="notes" rows="3" required placeholder="e.g. Employment requirement"></textarea></label>
+          <button class="btn btn-primary btn-lg submit" type="submit"><span class="label">Submit Request</span><span class="spinner"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="page-records">
+    <div class="container">
+      <div class="dash-head"><h2>📋 My Records</h2><p class="muted" id="searchNote"></p></div>
+      <div class="stats">
+        <div class="stat"><small>Total</small><b id="stTotal">0</b></div>
+        <div class="stat"><small>Pending</small><b id="stPending">0</b></div>
+        <div class="stat"><small>Approved</small><b id="stApproved">0</b></div>
+        <div class="stat"><small>Appointments</small><b id="stAppt">0</b></div>
+      </div>
+      <div class="panel table-wrap">
+        <table class="records-table">
+          <thead><tr><th>ID</th><th>Type</th><th>Details</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+        <p class="empty" id="emptyMsg">No records found.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-staff">
+    <div class="container">
+      <div class="dash-head"><h2>🛠️ Staff Dashboard</h2><p class="muted">Review and manage resident appointment and service requests.</p></div>
+      <div class="stats">
+        <div class="stat"><small>Total Requests</small><b id="staffTotal">0</b></div>
+        <div class="stat"><small>Pending</small><b id="staffPending">0</b></div>
+        <div class="stat"><small>Approved</small><b id="staffApproved">0</b></div>
+        <div class="stat"><small>Appointments</small><b id="staffAppointments">0</b></div>
+      </div>
+      <div class="panel table-wrap">
+        <div class="dash-head"><h3>Resident Requests</h3><p class="muted">Accept or reject pending appointments and service requests.</p></div>
+        <table class="records-table">
+          <thead><tr><th>Reference</th><th>Resident</th><th>Type</th><th>Details</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="staffRecordsBody"></tbody>
+        </table>
+        <p class="empty" id="staffEmpty">No resident requests found.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-about">
+    <div class="container narrow">
+      <div class="panel">
+        <h2>ℹ️ About Our Barangay</h2>
+        <img src="/images/Hall.png" alt="Barangay Hall" class="about-img" />
+        <p>Our Barangay  is committed to serving its residents with transparency, efficiency, and compassion. BarangayConnect brings our services online so residents can book appointments and request documents without long lines.</p>
+        <div class="info-grid">
+          <div><b>Office Hours</b><span>Mon–Fri, 8:00 AM – 5:00 PM</span></div>
+          <div><b>Barangay Captain</b><span>Hon. Maria Santos</span></div>
+          <div><b>Address</b><span>Barangay Hall, Our Community</span></div>
+          <div><b>Hotline</b><span>09128992282</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="page-login">
+    <div class="container auth">
+      <div class="panel">
+        <h2>Resident Login</h2>
+        <form class="form" data-type="Login">
+          <label>Email<input type="email" name="email" required placeholder="you@email.com" /></label>
+          <label>Password<input type="password" name="password" required minlength="6" /></label>
+          <button class="btn btn-primary btn-lg submit" type="submit"><span class="label">Login</span><span class="spinner"></span></button>
+          <p class="muted center">No account? <a href="#register" data-page="register">Register here</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="page-register">
+    <div class="container auth">
+      <div class="panel">
+        <h2>Create an Account</h2>
+        <form class="form" data-type="Register">
+          <label>Full name<input name="name" required /></label>
+          <label>Email<input type="email" name="email" required /></label>
+          <label>Address / Purok<input name="address" required /></label>
+          <div class="row"><label>Password<input type="password" name="password" required minlength="6" /></label><label>Confirm<input type="password" name="confirm" required minlength="6" /></label></div>
+          <button class="btn btn-primary btn-lg submit" type="submit"><span class="label">Register</span><span class="spinner"></span></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="page" id="page-profile">
+    <div class="container narrow">
+      <div class="panel profile">
+        <div class="avatar big" id="profAvatar">JD</div>
+        <h2 id="profName">Juan Dela Cruz</h2>
+        <p class="muted" id="profEmail">juan@email.com</p>
+        <div class="info-grid">
+          <div><b>Resident ID</b><span>BRGY-2026-0142</span></div>
+          <div><b>Address</b><span id="profAddr">Purok 3, San Isidro</span></div>
+          <div><b>Contact</b><span>09128992282</span></div>
+          <div><b>Member since</b><span>January 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="footer">
+  <span>📍 Barangay Hall, Our Community</span>
+  <span>✉️ barangay@domain.ph</span>
+  <span>📞 09128992282</span>
+</footer>
+
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>

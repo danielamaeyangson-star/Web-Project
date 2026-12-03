@@ -1,0 +1,26 @@
+{
+    "records": [],
+    "accounts": [
+        {
+            "name": "Barangay Staff",
+            "email": "staff@barangay.gov.ph",
+            "address": "Barangay Hall",
+            "password": "353bec25185ff0740af126badbf05068$6131f401c55c8633640942f04ae1ce0cdfbced65b6544de00846ebacb854033d",
+            "role": "staff"
+        },
+        {
+            "name": "danielayangson",
+            "email": "danielamae.yangson@csucc.edu.ph",
+            "address": "purok7",
+            "password": "c9e1307b0f99f92b5874fe371eb28de6$26c7f859ec051564aff96c55f0dcfa897ed57162b102be4321afb4391cf758eb",
+            "role": "resident"
+        },
+        {
+            "name": "danielayangson",
+            "email": "yangsondaniela@csucc.edu.ph",
+            "address": "purok2",
+            "password": "fb120763b60ab5a8a94ad563727f4433$65eebddd51c90d326423913bb382e8bc2bdd307ffdc0aaa52f8188907894c796",
+            "role": "resident"
+        }
+    ]
+}

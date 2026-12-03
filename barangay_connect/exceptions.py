@@ -1,0 +1,6 @@
+class RecordNotFoundError(Exception): """Requested record does not exist."""
+class InvalidRecordError(Exception): """Record data is invalid."""
+class DuplicateRecordError(Exception): """Record ID already exists."""
+class FileOperationError(Exception): """JSON file operation failed."""
+class AuthenticationError(Exception): """Account authentication failed."""
+class PermissionDeniedError(Exception): """User is not allowed to perform this action."""
